@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- Top-left: Paddy Green Leaf (Ideas) -->
+  <path d="M24.5 2H47.5V25C47.5 37.4264 37.4264 47.5 25 47.5H2V24.5C2 12.0736 12.0736 2 24.5 2Z" fill="#03943D"/>
+  <path d="M25 47.5H47.5V25C47.5 37.4264 37.4264 47.5 25 47.5Z" fill="#037531" opacity="0.5"/>
+  <g stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round">
+    <line x1="25" y1="25" x2="25" y2="12"/>
+    <line x1="25" y1="25" x2="36" y2="16"/>
+    <line x1="25" y1="25" x2="39" y2="27"/>
+    <line x1="25" y1="25" x2="33" y2="38"/>
+    <line x1="25" y1="25" x2="14" y2="33"/>
+    <line x1="25" y1="25" x2="14" y2="17"/>
+  </g>
+  <!-- Top-right: Laterite Red Square (Discovery) -->
+  <rect x="52.5" y="2" width="45.5" height="45.5" fill="#EA3C3D"/>
+  <circle cx="72" cy="22" r="11" stroke="#FFFFFF" stroke-width="3.4"/>
+  <line x1="80" y1="30" x2="90" y2="40" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round"/>
+  <path d="M77 10L79.2 14.8L84 17L79.2 19.2L77 24L74.8 19.2L70 17L74.8 14.8Z" fill="#FEB447"/>
+  <!-- Bottom-left: Turmeric Yellow Square (Community) -->
+  <rect x="2" y="52.5" width="45.5" height="45.5" fill="#FEB447"/>
+  <circle cx="24.75" cy="75.25" r="11.5" stroke="#FFFFFF" stroke-width="2.4" stroke-dasharray="10 8"/>
+  <circle cx="24.75" cy="63.5" r="2.6" fill="#FFFFFF"/>
+  <circle cx="36.5" cy="75.25" r="2.6" fill="#FFFFFF"/>
+  <circle cx="24.75" cy="87" r="2.6" fill="#FFFFFF"/>
+  <circle cx="13" cy="75.25" r="2.6" fill="#FFFFFF"/>
+  <!-- Bottom-right: Backwater Blue U (Science & Future) -->
+  <path d="M52.5 52.5H98V75.25C98 87.8145 87.8145 98 75.25 98C62.6855 98 52.5 87.8145 52.5 75.25V52.5Z" fill="#0476BF"/>
+  <circle cx="67" cy="66" r="3.4" fill="#FFFFFF"/>
+  <circle cx="83" cy="62" r="3.4" fill="#FFFFFF"/>
+  <circle cx="75" cy="75" r="3.8" fill="#FFFFFF"/>
+  <circle cx="85" cy="80" r="3" fill="#FFFFFF"/>
+  <circle cx="65" cy="81" r="2.8" fill="#FFFFFF"/>
+  <path d="M67 66L75 75L83 62M75 75L85 80M75 75L65 81" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+</svg>
