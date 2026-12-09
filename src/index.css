@@ -1,21 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Sora", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-malayalam: "Anek Malayalam", "Sora", sans-serif;
+  --font-sans: "Sora", Arial, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-malayalam: "Noto Sans Malayalam", sans-serif;
+  --font-hero-malayalam: "Anek Malayalam", "Noto Sans Malayalam", sans-serif;
 
-  /* Official KEF Colour Palette */
+  /* Official KEF Colour Palette (Brand Kit 03.1) */
   --color-paddy-green: #03943D;
-  --color-paddy-green-shade: #037531;
   --color-laterite-red: #EA3C3D;
-  --color-laterite-red-shade: #CE252E;
   --color-turmeric-yellow: #FEB447;
-  --color-turmeric-yellow-shade: #E2881B;
   --color-backwater-blue: #0476BF;
-  --color-backwater-blue-shade: #005482;
 
-  /* Surface & Ink Tokens */
-  --color-kef-bg: #F5F4F0;
+  /* Neutral Surface & Ink Tokens */
+  --color-kef-paper: #F5F4F0;
   --color-kef-white: #FFFFFF;
   --color-kef-ink: #141414;
   --color-kef-charcoal: #383838;
@@ -25,7 +22,8 @@
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: #F5F4F0;
+    font-weight: 400;
+    background-color: #FFFFFF;
     color: #141414;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -34,7 +32,7 @@
 
   body {
     margin: 0;
-    background-color: #F5F4F0;
+    background-color: #FFFFFF;
     color: #141414;
     overflow-x: hidden;
   }
@@ -45,60 +43,174 @@
   }
 }
 
+/* Exclusive font for main hero headline "പഠിച്ചിട്ടെന്തിനാ?" */
+.font-hero-malayalam {
+  font-family: var(--font-hero-malayalam);
+}
+
+/* Brand Kit 04.2: Noto Sans Malayalam for all other Malayalam content */
 .font-malayalam {
   font-family: var(--font-malayalam);
-  font-weight: 800;
 }
 
-/* Solid 3D Ink block extrusion matching the reference headline */
-.kef-3d-extrude {
-  text-shadow:
-    1px 1px 0 #141414,
-    2px 2px 0 #141414,
-    3px 3px 0 #141414,
-    4px 4px 0 #141414,
-    5px 5px 0 #141414,
-    6px 6px 0 #141414,
-    7px 7px 0 #141414,
-    8px 8px 0 #141414,
-    9px 9px 0 #141414,
-    10px 10px 0 #141414,
-    11px 11px 0 #141414,
-    12px 12px 0 #141414,
-    13px 13px 0 #141414,
-    14px 14px 0 #141414,
-    15px 15px 0 #141414,
-    16px 16px 0 #141414,
-    17px 17px 0 #141414,
-    18px 18px 0 #141414,
-    19px 19px 0 #141414,
-    20px 20px 0 #141414,
-    21px 21px 0 #141414,
-    22px 22px 0 #141414;
+/* Brand Kit 08.3 website CTAs */
+.tc-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 48px;
+  padding: 0 24px;
+  border: 1px solid #141414;
+  border-radius: 9999px;
+  background-color: #141414;
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 180ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    border-color 180ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    color 180ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 140ms cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
-@media (max-width: 639px) {
-  .kef-3d-extrude {
-    text-shadow:
-      1px 1px 0 #141414,
-      2px 2px 0 #141414,
-      3px 3px 0 #141414,
-      4px 4px 0 #141414,
-      5px 5px 0 #141414,
-      6px 6px 0 #141414,
-      7px 7px 0 #141414,
-      8px 8px 0 #141414,
-      9px 9px 0 #141414,
-      10px 10px 0 #141414,
-      11px 11px 0 #141414,
-      12px 12px 0 #141414,
-      13px 13px 0 #141414,
-      14px 14px 0 #141414;
+.tc-pill-btn:hover {
+  text-decoration: none;
+}
+
+.tc-pill-btn--green:hover {
+  border-color: #03943D;
+  background-color: #03943D;
+  color: #141414;
+}
+
+.tc-pill-btn--red:hover {
+  border-color: #EA3C3D;
+  background-color: #EA3C3D;
+  color: #141414;
+}
+
+.tc-pill-btn--yellow:hover {
+  border-color: #FEB447;
+  background-color: #FEB447;
+  color: #141414;
+}
+
+.tc-pill-btn--blue:hover {
+  border-color: #0476BF;
+  background-color: #0476BF;
+  color: #FFFFFF;
+}
+
+.tc-pill-btn:active {
+  transform: translateY(1px);
+}
+
+.tc-pill-btn:focus-visible {
+  outline: 2px solid #FEB447;
+  outline-offset: 3px;
+}
+
+.tc-pill-btn__icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: currentColor;
+  transition: transform 180ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.tc-pill-btn:hover .tc-pill-btn__icon {
+  transform: translate(2px, -2px);
+}
+
+/* Brand Kit 08.3 Link style: Ink with underline (Medium 500) */
+.kef-link {
+  color: #141414;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: rgba(20, 20, 20, 0.32);
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 180ms ease;
+}
+
+.kef-link:hover {
+  text-decoration-color: #141414;
+}
+
+@keyframes kefEditorialIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.kef-page-enter {
+  animation: kefEditorialIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.kef-tile-motion {
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 500ms ease;
+}
+
+.kef-future-tile-position {
+  transition:
+    x 850ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    y 850ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    opacity 550ms ease;
+}
+
+.kef-future-tile-shape {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 850ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.kef-future-label {
+  display: inline-block;
+  animation: kefFutureLabelIn 300ms ease both;
+}
+
+@keyframes kefFutureLabelIn {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .kef-page-enter {
+    animation: none;
+  }
+  .tc-pill-btn,
+  .tc-pill-btn__icon,
+  .kef-link,
+  .kef-tile-motion {
+    transition: none;
+  }
+  .kef-future-tile-position,
+  .kef-future-tile-shape,
+  .kef-future-label {
+    transition: none;
+    animation: none;
   }
 }

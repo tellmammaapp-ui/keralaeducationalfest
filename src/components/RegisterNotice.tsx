@@ -1,5 +1,6 @@
-import { KEF_RED_BUTTON_CLASSES, KEF_TICKETS_URL } from '../constants/kef'
-import { KefArrow, KefTileSequence, KefWaves } from './KefBrandMarks'
+import { KEF_REGISTER_CONTENT, KEF_TICKETS_URL } from '../constants/kef'
+import { KefPillButton } from './KefPillButton'
+import { KefTileCluster, KefWaves } from './KefBrandMarks'
 
 interface RegisterNoticeProps {
   onNavigateHome: () => void
@@ -10,54 +11,42 @@ export function RegisterNotice({ onNavigateHome }: RegisterNoticeProps) {
     <section
       id="register"
       aria-labelledby="register-notice-heading"
-      className="min-h-[100svh] flex items-center bg-[#F5F4F0] pt-24 pb-28 sm:pt-28 sm:pb-20"
+      className="kef-page-enter relative overflow-hidden bg-[#FFFFFF] pt-28 pb-18 sm:pt-34 sm:pb-24 border-b border-[#141414]/10"
     >
-      <div className="mx-auto w-full max-w-5xl px-5 sm:px-8 lg:px-12">
-        <div className="relative overflow-hidden rounded-3xl bg-[#FFFFFF] border border-[#141414]/10 p-7 sm:p-12 lg:p-16 shadow-[0_20px_50px_rgba(20,20,20,0.05)]">
-          {/* Brand 4-colour structural accent bar in logo order (Green, Red, Yellow, Blue) */}
-          <div
-            className="grid grid-cols-4 gap-2 sm:gap-3 mb-8 max-w-xs"
-            aria-hidden="true"
-          >
-            <span className="h-2 rounded-full bg-[#03943D]" />
-            <span className="h-2 rounded-full bg-[#EA3C3D]" />
-            <span className="h-2 rounded-full bg-[#FEB447]" />
-            <span className="h-2 rounded-full bg-[#0476BF]" />
-          </div>
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+        {/* Official 4-colour linear bar in logo order */}
+        <div className="grid grid-cols-4 gap-2 max-w-[200px] mb-9" aria-hidden="true">
+          <span className="h-1 bg-[#03943D]" />
+          <span className="h-1 bg-[#EA3C3D]" />
+          <span className="h-1 bg-[#FEB447]" />
+          <span className="h-1 bg-[#0476BF]" />
+        </div>
 
-          <div className="mb-5 inline-flex items-center gap-2.5">
-            <KefTileSequence size="sm" />
-            <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#383838]">
+        <div className="grid items-center gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <p className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#383838]">
               Entry &amp; Tickets
-            </span>
-          </div>
+            </p>
 
-          <h1
-            id="register-notice-heading"
-            className="text-[30px] sm:text-[42px] lg:text-[50px] font-bold leading-[1.06] tracking-[-0.02em] text-[#141414]"
-          >
-            FREE ENTRY FOR KERALA STARTUP FEST TICKET HOLDERS!
-          </h1>
+            <h1
+              id="register-notice-heading"
+              className="mt-3.5 text-[32px] sm:text-[42px] lg:text-[48px] font-semibold leading-[1.08] tracking-[-0.02em] text-[#141414]"
+            >
+              {KEF_REGISTER_CONTENT.headline}
+            </h1>
 
-          <p className="mt-5 text-[19px] sm:text-[24px] font-semibold leading-[1.3] text-[#141414]">
-            No separate registration is required for the Education Fest.
-          </p>
+            <p className="mt-5 text-[19px] sm:text-[22px] font-medium leading-[1.35] text-[#141414]">
+              {KEF_REGISTER_CONTENT.subheadline}
+            </p>
 
-          <p className="mt-4 max-w-2xl text-[16px] font-normal leading-[1.6] text-[#383838]">
-            Present your valid Kerala Startup Fest ticket at the venue for direct entry to Kerala
-            Education Fest. Need a ticket? Continue to the official Kerala Startup Fest tickets
-            page.
-          </p>
+            <p className="mt-3.5 max-w-2xl text-[16px] font-light leading-[1.65] text-[#383838]">
+              {KEF_REGISTER_CONTENT.note}
+            </p>
 
-          <div className="mt-9 flex flex-wrap items-center justify-between gap-6 pt-6 border-t border-[#141414]/10">
-            <div className="flex flex-wrap items-center gap-5">
-              <a
-                href={KEF_TICKETS_URL}
-                className={`inline-flex w-full sm:w-auto items-center justify-center gap-2.5 px-7 py-4 text-[15px] font-medium focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EA3C3D] ${KEF_RED_BUTTON_CLASSES}`}
-              >
-                <span>Get KSF Tickets</span>
-                <KefArrow className="h-4 w-4" />
-              </a>
+            <div className="mt-9 flex flex-wrap items-center gap-6">
+              <KefPillButton href={KEF_TICKETS_URL} target="_blank" rel="noopener noreferrer" hoverColor="red">
+                <span>Register</span>
+              </KefPillButton>
 
               <a
                 href="#home"
@@ -65,14 +54,25 @@ export function RegisterNotice({ onNavigateHome }: RegisterNoticeProps) {
                   e.preventDefault()
                   onNavigateHome()
                 }}
-                className="inline-flex items-center text-[15px] font-medium text-[#141414] underline decoration-[#141414]/45 underline-offset-6 transition-colors duration-200 hover:decoration-[#141414] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#141414]"
+                className="kef-link text-[14px]"
               >
                 Back to Home
               </a>
             </div>
-
-            <KefWaves className="hidden sm:block w-44 h-6 text-[#141414]/25" />
           </div>
+
+          <div className="lg:col-span-4 flex justify-end">
+            <div className="w-40 sm:w-52 translate-x-4 sm:translate-x-8">
+              <KefTileCluster className="w-full" />
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-12 pt-7 border-t border-[#141414]/10 flex items-center justify-between gap-4">
+          <p className="text-[13px] font-light text-[#383838]">
+            Official ticketing handled via Kerala Startup Fest.
+          </p>
+          <KefWaves className="hidden sm:block h-5 w-36 text-[#141414]/35" />
         </div>
       </div>
     </section>

@@ -30,3 +30,7 @@ If you are developing a production application, we recommend enabling type-aware
 ```
 
 See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+
+## Homepage hero
+
+The hero uses the reusable `FutureTakesShape` SVG composition to transition between six formations made from official KEF tiles. It reuses tile elements, rearranges them on a three-second cadence, and displays the Education formation without animation when reduced motion is preferred. On mobile, the headline and animation appear before the supporting copy, Register button, and countdown.
