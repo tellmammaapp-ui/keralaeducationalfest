@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Sora", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-malayalam: "Anek Malayalam", "Sora", sans-serif;
+
+  /* Official KEF Colour Palette */
+  --color-paddy-green: #03943D;
+  --color-paddy-green-shade: #037531;
+  --color-laterite-red: #EA3C3D;
+  --color-laterite-red-shade: #CE252E;
+  --color-turmeric-yellow: #FEB447;
+  --color-turmeric-yellow-shade: #E2881B;
+  --color-backwater-blue: #0476BF;
+  --color-backwater-blue-shade: #005482;
+
+  /* Surface & Ink Tokens */
+  --color-kef-bg: #F5F4F0;
+  --color-kef-white: #FFFFFF;
+  --color-kef-ink: #141414;
+  --color-kef-charcoal: #383838;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #F5F4F0;
+    color: #141414;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    background-color: #F5F4F0;
+    color: #141414;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #FEB447;
+    color: #141414;
+  }
+}
+
+.font-malayalam {
+  font-family: var(--font-malayalam);
+  font-weight: 800;
+}
+
+/* Solid 3D Ink block extrusion matching the reference headline */
+.kef-3d-extrude {
+  text-shadow:
+    1px 1px 0 #141414,
+    2px 2px 0 #141414,
+    3px 3px 0 #141414,
+    4px 4px 0 #141414,
+    5px 5px 0 #141414,
+    6px 6px 0 #141414,
+    7px 7px 0 #141414,
+    8px 8px 0 #141414,
+    9px 9px 0 #141414,
+    10px 10px 0 #141414,
+    11px 11px 0 #141414,
+    12px 12px 0 #141414,
+    13px 13px 0 #141414,
+    14px 14px 0 #141414,
+    15px 15px 0 #141414,
+    16px 16px 0 #141414,
+    17px 17px 0 #141414,
+    18px 18px 0 #141414,
+    19px 19px 0 #141414,
+    20px 20px 0 #141414,
+    21px 21px 0 #141414,
+    22px 22px 0 #141414;
+}
+
+@media (max-width: 639px) {
+  .kef-3d-extrude {
+    text-shadow:
+      1px 1px 0 #141414,
+      2px 2px 0 #141414,
+      3px 3px 0 #141414,
+      4px 4px 0 #141414,
+      5px 5px 0 #141414,
+      6px 6px 0 #141414,
+      7px 7px 0 #141414,
+      8px 8px 0 #141414,
+      9px 9px 0 #141414,
+      10px 10px 0 #141414,
+      11px 11px 0 #141414,
+      12px 12px 0 #141414,
+      13px 13px 0 #141414,
+      14px 14px 0 #141414;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
