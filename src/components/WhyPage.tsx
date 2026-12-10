@@ -1,4 +1,4 @@
-import { KEF_PALETTE, KEF_TICKETS_URL, KEF_WHY_CONTENT, type KefPage } from '../constants/kef'
+import { KEF_PALETTE, KEF_WHY_CONTENT, type KefPage } from '../constants/kef'
 import { KefPillButton } from './KefPillButton'
 import { KefTileCluster } from './KefBrandMarks'
 
@@ -123,9 +123,7 @@ export function WhyPage({ onNavigate }: WhyPageProps) {
           </div>
           <div className="flex flex-wrap items-center gap-6">
             <KefPillButton
-              href={KEF_TICKETS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#register"
               hoverColor="red"
             >
               <span>Register</span>

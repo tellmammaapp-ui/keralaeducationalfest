@@ -2,7 +2,6 @@ import {
   KEF_ABOUT_CONTENT,
   KEF_CONTACT_CONTENT,
   KEF_PALETTE,
-  KEF_TICKETS_URL,
   type KefPage,
 } from '../constants/kef'
 import { KefPillButton } from './KefPillButton'
@@ -96,9 +95,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
 
               <div className="mt-10 pt-7 border-t border-[#141414]/12 flex flex-wrap items-center gap-6">
                 <KefPillButton
-                  href={KEF_TICKETS_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="#register"
                   hoverColor="red"
                 >
                   <span>Register</span>

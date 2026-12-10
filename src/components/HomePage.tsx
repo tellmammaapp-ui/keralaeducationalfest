@@ -4,7 +4,6 @@ import {
   KEF_HIGHLIGHTS,
   KEF_PALETTE,
   KEF_REGISTER_CONTENT,
-  KEF_TICKETS_URL,
   KEF_WHY_CONTENT,
   type KefPage,
 } from '../constants/kef'
@@ -53,9 +52,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
               <div className="order-3 mt-3 flex w-full justify-center lg:order-4 lg:mt-5 lg:justify-start">
                 <KefPillButton
-                  href={KEF_TICKETS_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="#register"
                   hoverColor="red"
                 >
                   <span>Register</span>
@@ -88,9 +85,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
             <div className="shrink-0">
               <KefPillButton
-                href={KEF_TICKETS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#register"
                 hoverColor="yellow"
               >
                 <span>Register</span>
@@ -241,9 +236,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </p>
               <div className="pt-2 flex flex-wrap items-center gap-6">
                 <KefPillButton
-                  href={KEF_TICKETS_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="#register"
                   hoverColor="blue"
                 >
                   <span>Register</span>

@@ -1,7 +1,6 @@
 import {
   KEF_CONTACT_CONTENT,
   KEF_NAV_ITEMS,
-  KEF_TICKETS_URL,
   type KefPage,
 } from '../constants/kef'
 import { KefLogo } from './KefBrandMarks'
@@ -41,9 +40,11 @@ export function Footer({ onNavigate }: FooterProps) {
                 <li key={item.id}>
                   {item.id === 'register' ? (
                     <a
-                      href={KEF_TICKETS_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      href={item.href}
+                      onClick={(e) => {
+                        e.preventDefault()
+                        onNavigate(item.id)
+                      }}
                       className="text-[14px] font-normal text-[#FFFFFF]/85 transition-colors hover:text-[#FFFFFF]"
                     >
                       {item.label}

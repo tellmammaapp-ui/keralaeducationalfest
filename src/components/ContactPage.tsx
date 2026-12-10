@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { KEF_CONTACT_CONTENT, KEF_PALETTE, KEF_TICKETS_URL } from '../constants/kef'
+import { KEF_CONTACT_CONTENT, KEF_PALETTE } from '../constants/kef'
 import { KefPillButton } from './KefPillButton'
 import { KefWaves } from './KefBrandMarks'
 
@@ -146,9 +146,7 @@ export function ContactPage() {
                   FREE ENTRY FOR KERALA STARTUP FEST TICKET HOLDERS!
                 </p>
                 <KefPillButton
-                  href={KEF_TICKETS_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="#register"
                   hoverColor="red"
                 >
                   <span>Register</span>

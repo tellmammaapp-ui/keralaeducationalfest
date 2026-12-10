@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { KEF_NAV_ITEMS, KEF_TICKETS_URL, type KefPage } from '../constants/kef'
+import { KEF_NAV_ITEMS, type KefPage } from '../constants/kef'
 import { KefArrow, KefLogo } from './KefBrandMarks'
 import { KefPillButton } from './KefPillButton'
 
@@ -40,9 +40,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
               return (
                 <KefPillButton
                   key={item.id}
-                  href={KEF_TICKETS_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={item.href}
                   hoverColor="green"
                 >
                   <span>{item.label}</span>
@@ -74,9 +72,8 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
         {/* Tablet & Mobile actions: Register pill + Menu toggle */}
         <div className="flex lg:hidden items-center gap-2.5">
           <KefPillButton
-            href={KEF_TICKETS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#register"
+            onClick={() => setMobileOpen(false)}
             hoverColor="green"
           >
             <span>Register</span>
@@ -118,8 +115,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
                   <li key={item.id} className="pt-4 mt-2">
                     <KefPillButton
                       href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      onClick={() => setMobileOpen(false)}
                       className="w-full"
                       hoverColor="green"
                     >

@@ -35,7 +35,7 @@ export const KEF_NAV_ITEMS: readonly NavItem[] = [
   { id: 'about', label: 'About Us', href: '#about' },
   { id: 'why', label: 'Why Education Fest?', href: '#why' },
   { id: 'contact', label: 'Contact Us', href: '#contact' },
-  { id: 'register', label: 'Register', href: KEF_TICKETS_URL },
+  { id: 'register', label: 'Register', href: '#register' },
 ] as const
 
 export const KEF_HERO_CONTENT = {
