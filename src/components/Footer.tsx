@@ -108,10 +108,12 @@ export function Footer({ onNavigate }: FooterProps) {
               <p className="mb-4 text-[10px] font-medium uppercase tracking-[0.12em] text-[#FFFFFF]/55">
                 In association with
               </p>
-              <div className="flex h-20 items-center rounded-sm border border-[#FFFFFF]/15 px-4 sm:h-24 sm:px-5">
-                <span className="text-[14px] font-medium leading-[1.25] text-[#FFFFFF] sm:text-[16px]">
-                  Caliph Life School
-                </span>
+              <div className="flex h-20 items-center rounded-sm bg-[#FFFFFF] px-4 sm:h-24 sm:px-5">
+                <img
+                  src="/caliph-life-school-logo.png"
+                  alt="Caliph Life School"
+                  className="h-auto max-h-16 w-full max-w-[230px] object-contain object-left"
+                />
               </div>
             </div>
           </div>
