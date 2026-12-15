@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { KEF_CONTACT_CONTENT, KEF_PALETTE } from '../constants/kef'
+import { EnquiryConfigurationError, submitEnquiry } from '../services/enquiries'
 import { KefPillButton } from './KefPillButton'
 import { KefWaves } from './KefBrandMarks'
 
@@ -21,8 +22,9 @@ export function ContactPage() {
   const [form, setForm] = useState<FormState>(INITIAL_FORM)
   const [statusMessage, setStatusMessage] = useState<string | null>(null)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setErrorMessage(null)
     setStatusMessage(null)
@@ -32,10 +34,20 @@ export function ContactPage() {
       return
     }
 
-    setStatusMessage(
-      `Enquiry validated locally. This preview form is not connected to a backend server — please contact our team directly at ${KEF_CONTACT_CONTENT.email}.`
-    )
-    setForm(INITIAL_FORM)
+    setIsSubmitting(true)
+    try {
+      await submitEnquiry(form)
+      setStatusMessage('Thank you. Your enquiry has been sent to our team.')
+      setForm(INITIAL_FORM)
+    } catch (error) {
+      setErrorMessage(
+        error instanceof EnquiryConfigurationError
+          ? error.message
+          : `We could not send your enquiry. Please try again or email ${KEF_CONTACT_CONTENT.email}.`
+      )
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -123,18 +135,43 @@ export function ContactPage() {
 
                 <div className="py-4">
                   <dt className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#383838]">
-                    Social links (Editable placeholders)
+                    Social media
                   </dt>
                   <dd className="mt-2 flex flex-wrap gap-5">
                     {KEF_CONTACT_CONTENT.placeholders.socials.map((social) => (
                       <a
                         key={social.label}
                         href={social.href}
-                        onClick={(e) => e.preventDefault()}
-                        title="Editable social link placeholder"
-                        className="kef-link text-[14px]"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Visit our ${social.label} page`}
+                        className="inline-flex items-center gap-2 text-[14px] font-medium text-[#141414] transition-opacity hover:opacity-70"
                       >
-                        {social.label}
+                        <svg
+                          aria-hidden="true"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          className="h-5 w-5"
+                        >
+                          <rect
+                            x="3"
+                            y="3"
+                            width="18"
+                            height="18"
+                            rx="5"
+                            stroke="currentColor"
+                            strokeWidth="1.8"
+                          />
+                          <circle
+                            cx="12"
+                            cy="12"
+                            r="4"
+                            stroke="currentColor"
+                            strokeWidth="1.8"
+                          />
+                          <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" />
+                        </svg>
+                        <span>{social.label}</span>
                       </a>
                     ))}
                   </dd>
@@ -166,7 +203,7 @@ export function ContactPage() {
                     Enquiry form
                   </h2>
                   <p className="mt-1 text-[13px] font-light text-[#383838]">
-                    Client-side enquiry form preview (no backend server attached).
+                    Send a message to the Kerala Education Fest team.
                   </p>
                 </div>
 
@@ -183,6 +220,7 @@ export function ContactPage() {
                       name="name"
                       type="text"
                       required
+                      maxLength={120}
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
                       placeholder="Your full name"
@@ -202,6 +240,7 @@ export function ContactPage() {
                       name="email"
                       type="email"
                       required
+                      maxLength={254}
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
                       placeholder="you@example.com"
@@ -220,6 +259,7 @@ export function ContactPage() {
                       id="contact-phone"
                       name="phone"
                       type="tel"
+                      maxLength={32}
                       value={form.phone}
                       onChange={(e) => setForm({ ...form, phone: e.target.value })}
                       placeholder="+91 00000 00000"
@@ -239,6 +279,7 @@ export function ContactPage() {
                       name="message"
                       rows={4}
                       required
+                      maxLength={5000}
                       value={form.message}
                       onChange={(e) => setForm({ ...form, message: e.target.value })}
                       placeholder="Write your message, question, or collaboration enquiry..."
@@ -266,11 +307,11 @@ export function ContactPage() {
                 )}
 
                 <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
-                  <KefPillButton type="submit" hoverColor="yellow">
-                    <span>Preview Enquiry</span>
+                  <KefPillButton type="submit" hoverColor="yellow" disabled={isSubmitting}>
+                    <span>{isSubmitting ? 'Sending...' : 'Send Enquiry'}</span>
                   </KefPillButton>
                   <span className="text-[12px] font-light text-[#383838]">
-                    Frontend validation only — no backend connected.
+                    {isSubmitting ? 'Submitting your enquiry...' : 'We will get back to you soon.'}
                   </span>
                 </div>
               </form>

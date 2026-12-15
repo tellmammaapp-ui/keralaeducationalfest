@@ -33,12 +33,12 @@ export function HomePage({ onNavigate }: HomePageProps) {
         <div className="mx-auto max-w-7xl px-4 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 items-center gap-y-0 lg:grid-cols-12 lg:gap-x-10">
             <div className="relative z-10 order-1 lg:col-span-7 lg:col-start-1 lg:row-start-1">
-              <h1
+              <p
                 lang="ml"
                 className="font-hero-malayalam m-0 whitespace-nowrap text-center text-[clamp(1.8rem,8.9vw,3.4rem)] font-extrabold leading-none tracking-[-0.035em] text-[#141414] lg:text-left lg:text-[clamp(3.25rem,6.2vw,5.375rem)]"
               >
                 പഠിച്ചിട്ടെന്തിനാ?
-              </h1>
+              </p>
             </div>
 
             <div className="order-2 mx-auto mt-1 w-full max-w-[500px] lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:mt-0">
@@ -46,9 +46,12 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </div>
 
             <div className="relative z-10 order-3 mt-2 flex flex-col items-center text-center lg:col-span-7 lg:col-start-1 lg:row-start-2 lg:mt-3 lg:items-start lg:text-left">
-              <h2 className="text-[19px] font-semibold leading-[1.25] tracking-[-0.015em] text-[#141414] sm:text-[24px]">
+              <h1 className="text-[18px] font-semibold leading-[1.3] tracking-[-0.015em] text-[#141414] sm:text-[23px]">
+                {KEF_HERO_CONTENT.seoH1}
+              </h1>
+              <p className="mt-1.5 text-[15px] font-light leading-[1.45] text-[#383838] sm:text-[17px]">
                 {KEF_HERO_CONTENT.leadHeading}
-              </h2>
+              </p>
 
               <div className="order-3 mt-3 flex w-full justify-center lg:order-4 lg:mt-5 lg:justify-start">
                 <KefPillButton

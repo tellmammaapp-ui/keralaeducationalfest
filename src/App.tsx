@@ -17,7 +17,7 @@ const PAGE_HASH_MAP: Record<KefPage, string> = {
 }
 
 const PAGE_TITLE_MAP: Record<KefPage, string> = {
-  home: 'Kerala Education Fest (KEF) — പഠിച്ചിട്ടെന്തിനാ?',
+  home: 'Kerala Education Fest 2027 | Education Festival in Kerala',
   about: 'About Us — Kerala Education Fest (KEF)',
   why: 'Why Education Fest? — Kerala Education Fest (KEF)',
   contact: 'Contact Us — Kerala Education Fest (KEF)',

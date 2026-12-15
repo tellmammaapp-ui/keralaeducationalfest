@@ -40,6 +40,7 @@ export const KEF_NAV_ITEMS: readonly NavItem[] = [
 
 export const KEF_HERO_CONTENT = {
   headlineMl: 'പഠിച്ചിട്ടെന്തിനാ?',
+  seoH1: 'Kerala Education Fest 2027 – A Premier Education Festival in Kerala',
   leadHeading: 'Where Education Meets Opportunity.',
 } as const
 
@@ -71,11 +72,9 @@ export const KEF_CONTACT_CONTENT = {
   email: 'keralastartupfest@gmail.com',
   phone: '+91 9072344431',
   placeholders: {
-    address: 'Kerala Startup Fest Arena, Kozhikode, Kerala (Editable placeholder)',
+    address: 'Lp One, Venture Arcade, Thondayad, Mavoor Road, Kozhikode Pin 673016',
     socials: [
-      { label: 'Instagram', href: '#contact-social-instagram' },
-      { label: 'LinkedIn', href: '#contact-social-linkedin' },
-      { label: 'YouTube', href: '#contact-social-youtube' },
+      { label: 'Instagram', href: 'https://www.instagram.com/kerala_education_fest/' },
     ],
   },
 } as const

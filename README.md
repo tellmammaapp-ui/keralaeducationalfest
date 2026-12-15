@@ -1,5 +1,16 @@
 # React + TypeScript + Vite
 
+## Contact enquiry backend
+
+Contact form submissions are stored in Supabase.
+
+1. Create a Supabase project.
+2. Run [`supabase/migrations/20261213000000_create_enquiries.sql`](./supabase/migrations/20261213000000_create_enquiries.sql) in the Supabase SQL Editor.
+3. Copy `.env.example` to `.env` and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` from the project API settings.
+4. Restart the Vite development server. Set the same variables in your hosting provider for production.
+
+The browser uses only the Supabase anon/publishable key. Row-level security allows anonymous inserts but does not grant public reads. Never put a Supabase service-role key in the frontend. Add abuse protection such as CAPTCHA or rate limiting before making the form widely available.
+
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
 Currently, two official plugins are available:
